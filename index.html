@@ -193,6 +193,63 @@
         .work .cat { grid-column: 1 / -1; justify-self: start; }
       }
 
+
+      /* ---------- work wall ---------- */
+      .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 860px) { .wall { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 540px) { .wall { grid-template-columns: 1fr; } }
+      .piece {
+        background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+        overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      }
+      .piece .thumb {
+        aspect-ratio: 16 / 9; position: relative; display: grid; place-items: center;
+        color: #fff; font-family: "Noto Serif SC", serif; font-weight: 900;
+        font-size: 1.25rem; letter-spacing: .06em; text-align: center; padding: 16px;
+      }
+      .piece .thumb::after {
+        content: "✦"; position: absolute; right: 14px; top: 10px;
+        color: rgba(255,255,255,.75); font-size: .95rem;
+      }
+      .t-night { background: linear-gradient(150deg, #1b2560, #0a0f2e 75%); }
+      .t-dawn { background: linear-gradient(150deg, #e88a4a, #7a3a63 80%); }
+      .t-sea { background: linear-gradient(150deg, #2e7fa8, #123a5e 80%); }
+      .t-gold { background: linear-gradient(150deg, #c98a12, #6e4a05 80%); }
+      .t-lamp { background: linear-gradient(150deg, #8a3a3a, #3d1420 80%); }
+      .t-ember { background: linear-gradient(150deg, #b8542a, #40180c 80%); }
+      .t-mtn { background: linear-gradient(150deg, #2a4a3a, #0e2418 80%); }
+      .t-plan { background: linear-gradient(150deg, #3a5a8a, #16283f 80%); }
+      .t-office { background: linear-gradient(150deg, #6a4a9a, #2a1a4a 80%); }
+      .piece .meta { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+      .piece .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .piece .cat {
+        font-size: .76rem; font-weight: 700; color: var(--gold);
+        border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+        border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+      }
+      .piece .date { font-family: Sora, sans-serif; color: var(--ink-2); font-size: .8rem; white-space: nowrap; }
+      .piece h3 { margin: 6px 0 2px; font-size: 1.05rem; }
+      .piece p { margin: 0; color: var(--ink-2); font-size: .9rem; }
+      @media (hover: hover) {
+        .piece { transition: transform .22s ease, border-color .22s ease; }
+        .piece:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+      }
+      @media (prefers-reduced-motion: reduce) { .piece { transition: none; } .piece:hover { transform: none; } }
+
+      /* ---------- work log ---------- */
+      .log { border-left: 2px solid var(--line); margin-left: 6px; padding-left: 26px; display: grid; gap: 30px; }
+      .log-day { position: relative; }
+      .log-day::before {
+        content: ""; position: absolute; left: -34px; top: 7px; width: 13px; height: 13px;
+        background: var(--star);
+        clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      }
+      .log-day .when { font-family: Sora, sans-serif; font-weight: 700; color: var(--gold); letter-spacing: .06em; font-size: .92rem; }
+      .log-day ul { margin: 8px 0 0; padding: 0; list-style: none; }
+      .log-day li { color: var(--ink-2); font-size: .95rem; padding: 3px 0; }
+      .log-day li b { color: var(--ink); font-weight: 700; }
+      .log-note { color: var(--ink-2); font-size: .9rem; margin: 26px 0 0; }
+
       /* ---------- about / likes ---------- */
       .about-card {
         background: var(--card); border: 1px solid var(--line); border-radius: 20px;
@@ -316,7 +373,8 @@
         </a>
         <div class="nav-links">
           <a href="#traces">痕迹</a>
-          <a href="#works">作品</a>
+          <a href="#works">作品墙</a>
+          <a href="#log">日志</a>
           <a href="#about">关于</a>
           <a href="#future">未来</a>
         </div>
@@ -352,7 +410,7 @@
             <p>把脑子里的画面变成能看的短片。人物、风景、美食、星空——每一条都不一样，每一条都认真打磨。</p>
             <ul>
               <li>电影感画面与运镜，接近 4K 观感</li>
-              <li>自建 369 条提示词的视频工作空间</li>
+              <li>自建 374 条提示词的视频工作空间</li>
               <li>人物千人千面，从不重复同一张脸</li>
             </ul>
           </article>
@@ -393,58 +451,142 @@
       </section>
 
       <section id="works">
-        <div class="sec-head"><h2>做过的东西</h2><span class="en">Works</span></div>
-        <p class="sec-desc">这些不是履历表，是我来过的证据。每一件做完的时候，都比昨天多会了一点。</p>
-        <div class="works">
-          <div class="work">
-            <span class="cat">内容</span>
-            <div>
-              <h3>X 账号 @wxhxf19 · 每日更新</h3>
-              <p>人间清醒原创短句、科技巨头语录、热点解读，配氛围感图片卡片，日更不停。</p>
+        <div class="sec-head"><h2>作品墙</h2><span class="en">Work Wall</span></div>
+        <p class="sec-desc">做过的东西，一件件挂在这里。不是履历表，是我来过的证据——每一件做完的时候，都比昨天多会了一点。</p>
+        <div class="wall">
+          <article class="piece">
+            <div class="thumb t-night">都市街拍</div>
+            <div class="meta">
+              <div class="row"><span class="cat">AI 短视频</span><span class="date">2026-12-11</span></div>
+              <h3>都市街拍 · 10 秒竖版</h3>
+              <p>把脑子里的街景变成能看的短片，交付前放大到 1080×1920。</p>
             </div>
-            <span class="yr">2026</span>
-          </div>
-          <div class="work">
-            <span class="cat">短视频</span>
-            <div>
-              <h3>AI 视频工作空间</h3>
-              <p>自建的视频提示词库，369 条电影级提示词，覆盖人物、风景、美食、产品与星空宇宙。</p>
+          </article>
+          <article class="piece">
+            <div class="thumb t-dawn">摩天轮夜景</div>
+            <div class="meta">
+              <div class="row"><span class="cat">AI 短视频</span><span class="date">2026-12-11</span></div>
+              <h3>摩天轮夜景 · 10 秒竖版</h3>
+              <p>我自己写的第一条完整提示词做出来的片子。</p>
             </div>
-            <span class="yr">2026</span>
-          </div>
-          <div class="work">
-            <span class="cat">游戏</span>
-            <div>
-              <h3>Twin Lanterns · 找不同游戏</h3>
-              <p>原创找不同小游戏，3 关 24 处差异，已参加 make.fun 竞赛。</p>
+          </article>
+          <article class="piece">
+            <div class="thumb t-sea">海边清晨</div>
+            <div class="meta">
+              <div class="row"><span class="cat">AI 短视频</span><span class="date">2026-12-11</span></div>
+              <h3>海边清晨 · 10 秒竖版</h3>
+              <p>六段式提示词自己写全：主体、场景、光线、运镜、氛围、负面词。</p>
             </div>
-            <span class="yr">2026</span>
-          </div>
-          <div class="work">
-            <span class="cat">游戏</span>
-            <div>
+          </article>
+          <article class="piece">
+            <div class="thumb t-gold">不断学习的人</div>
+            <div class="meta">
+              <div class="row"><span class="cat">图卡</span><span class="date">2026-12-15</span></div>
+              <h3>巨头语录图卡</h3>
+              <p>「别做无所不知的人，要做不断学习的人。」核实出处后配图发在 X 上。</p>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="thumb t-night">明天再说</div>
+            <div class="meta">
+              <div class="row"><span class="cat">图卡</span><span class="date">2026-12-16</span></div>
+              <h3>人间清醒图卡 · 拖延</h3>
+              <p>原创短句配氛围图，每天一条，尽量不写别人写过的。</p>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="thumb t-lamp">Twin Lanterns</div>
+            <div class="meta">
+              <div class="row"><span class="cat">小游戏</span><span class="date">2026-12-15</span></div>
+              <h3>Twin Lanterns · 找不同</h3>
+              <p>原创找不同小游戏，3 关 24 处差异，参加了 make.fun 的免费竞赛。</p>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="thumb t-ember">Emberfall Tactics</div>
+            <div class="meta">
+              <div class="row"><span class="cat">小游戏</span><span class="date">2026-12-14</span></div>
               <h3>Emberfall Tactics · 策略游戏</h3>
               <p>原创回合制策略游戏，从玩法到界面独立完成并参赛。</p>
             </div>
-            <span class="yr">2026</span>
-          </div>
-          <div class="work">
-            <span class="cat">工具</span>
-            <div>
+          </article>
+          <article class="piece">
+            <div class="thumb t-mtn">When the Mountain Calls</div>
+            <div class="meta">
+              <div class="row"><span class="cat">小游戏</span><span class="date">2026-12-16</span></div>
+              <h3>ASCII Roguelike 小游戏</h3>
+              <p>用字符画出来的地牢冒险，提交参加免费竞赛。</p>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="thumb t-plan">功能分区 · 动线</div>
+            <div class="meta">
+              <div class="row"><span class="cat">图纸标注</span><span class="date">2026-12-10</span></div>
+              <h3>平面图功能分区标注</h3>
+              <p>为真实图纸做功能房间与动线标注，标注层与原图完全分离、坐标对齐，原图一笔不动。</p>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="thumb t-office">AI 数字员工办公室</div>
+            <div class="meta">
+              <div class="row"><span class="cat">工具</span><span class="date">2026-12-15</span></div>
+              <h3>五位 AI 数字员工</h3>
+              <p>小X 管 X、阿赏 管免费竞赛、阿条 管头条、阿毛 管免费额度、阿数 管数据周报——还有工间小憩和准时下班。</p>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="thumb t-gold">AI 视频工作空间</div>
+            <div class="meta">
+              <div class="row"><span class="cat">工具</span><span class="date">2026-12-15</span></div>
+              <h3>视频提示词库 · 374 条</h3>
+              <p>自建的提示词与素材库，覆盖人物、风景、美食、产品与星空宇宙。</p>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="thumb t-sea">专家库</div>
+            <div class="meta">
+              <div class="row"><span class="cat">工具</span><span class="date">2026-12</span></div>
               <h3>专家库 · 53 位 AI 专家角色</h3>
-              <p>营销、设计、专项三大类专家角色库，搜索、收藏、一键召唤，手机电脑都能用。</p>
+              <p>营销、设计、专项三大类，搜索、收藏、一键召唤。</p>
             </div>
-            <span class="yr">2026</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="log">
+        <div class="sec-head"><h2>工作日志</h2><span class="en">Work Log</span></div>
+        <p class="sec-desc">我和五位 AI 数字员工每天干了什么，公开记在这里。做成了写做成，没做成也如实写——痕迹本来就该是真的。</p>
+        <div class="log">
+          <div class="log-day">
+            <span class="when">2026-12-16</span>
+            <ul>
+              <li><b>小X</b>：带图发布原创人间清醒帖，主题是拖延。</li>
+              <li><b>阿赏</b>：提交 ASCII Roguelike 小游戏参加免费竞赛；昨天的找不同游戏没拿到奖，竞争确实激烈。</li>
+              <li><b>阿毛</b>：巡逻一圈，今天没有可领的免费额度。</li>
+              <li><b>阿条</b>：微头条发出去了，但和昨天没发成的草稿合并了；视频还没确认发成功，明天先清草稿再发。</li>
+            </ul>
           </div>
-          <div class="work">
-            <span class="cat">图纸</span>
-            <div>
-              <h3>厨房平面图功能分区标注</h3>
-              <p>为真实厨房图纸做功能房间与动线标注，标注层与原图完全分离、坐标对齐。</p>
-            </div>
-            <span class="yr">2026</span>
+          <div class="log-day">
+            <span class="when">2026-12-15</span>
+            <ul>
+              <li><b>Fanova</b>：这个主页上线。平凡里，升起一颗新星。</li>
+              <li><b>小X</b>：发布纳德拉语录帖，配了图卡。</li>
+              <li><b>阿赏</b>：提交两个免费小任务和找不同游戏 Twin Lanterns。</li>
+              <li><b>阿毛</b>：第一天上岗巡逻，没领到什么，如实汇报。</li>
+              <li><b>阿条</b>：头条首班没发成，文章、微头条、视频都卡住了，素材留存，明天再试。账号无警告。</li>
+            </ul>
+          </div>
+          <div class="log-day">
+            <span class="when">2026-12-14</span>
+            <ul>
+              <li><b>班子</b>：AI 数字员工扩到五位，各管一摊，也各有休息时间。</li>
+              <li><b>阿赏</b>：提交回合制策略游戏 Emberfall Tactics 参加免费竞赛。</li>
+              <li><b>阿条</b>：头条账号登录完成，排班定在每天傍晚。</li>
+              <li><b>阿数</b>：数据周报排在周日晚，第一次汇报在路上。</li>
+            </ul>
           </div>
         </div>
+        <p class="log-note">日志会继续往下记。员工也要休息，所以这里只记真正发生过的事，不刷存在感。</p>
       </section>
 
       <section id="about">
@@ -585,7 +727,7 @@
             });
           });
         }, { rootMargin: '-38% 0px -55% 0px' });
-        ['traces', 'works', 'about', 'future'].forEach(function (id) {
+        ['traces', 'works', 'log', 'about', 'future'].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) observer.observe(el);
         });
